@@ -1,0 +1,15 @@
+* Welcome to the AURIS wiki!
+
+This wiki provides general information about the AURIS mission control system. AURIS is a try to implement typical mission control system (MCS) and central checkout system (CCS) features in Haskell. 
+
+*DISCLAIMER*: knowledge about MCS systems is not something that is available in broad range or can be learned quickly. Therefore, I am very well aware that I am the 'bottleneck' in information passing. As the system is developed in my spare time, I also have quite limited time available for sharing knowledge or discussions. I will try my best to be available for questions and discussions on the Discord server, but I may not be always immediately responsive.
+
+That said, lets first give a bit of an overview of the repository.
+
+* Repository Overview
+
+The repository consists of several libraries in a big mono-repo. 
+
+| Test Table |
+|------------|
+| a, b, c    |
