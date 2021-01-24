@@ -10,7 +10,7 @@ That said, lets first give a bit of an overview of the repository.
 
 The repository consists of several libraries in a big mono-repo.
 
- - =esa-base=: this is a library where base functionality which is used in multiple other libraries is pulled out in order to break dependency circles between the libraries. All general data structures and functions which are used in multiple libraries need to be defined here.
+ - =esa-base=: [[https://github.com/oswald2/AURIS/wiki/esa-base][link to wiki page]]. This is a library where base functionality which is used in multiple other libraries is pulled out in order to break dependency circles between the libraries. All general data structures and functions which are used in multiple libraries need to be defined here.
  - =esa-mib=: library for loading and parsing the MIB (Mission Information Base).
  - =esa-space-protocols=: this is the main library doing the whole processing of the protocols used to talk to a spacecraft and/or test equipment. For details see it's own dedicated page.
  - =esa-db=: the database interface for permanent storage of the data
