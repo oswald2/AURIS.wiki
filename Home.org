@@ -6,6 +6,42 @@ This wiki provides general information about the AURIS mission control system. A
 
 That said, lets first give a bit of an overview of the repository.
 
+* Quick Start
+
+For the following, it is recommended to build an install AURISi so that there is not so much hassling with command line arguments:
+
+#+BEGIN_EXAMPLE
+stack install
+#+END_EXAMPLE
+
+As a very brief quick start after first compilation of AURIS to see something working:
+
+ 1. Start /AURISi/ with an import of the delivered MIB (Mission Information Base). The MIB contains the whole information of the packet structures, parameters, limit conditions and so on for a mission. It can be found in the =esa-mib/ASCII_RTE= directory.
+
+#+BEGIN_EXAMPLE
+AURISi --importmib esa-mib/ASCII_RTE
+#+END_EXAMPLE
+
+ 2. This should startup AURISi, import the MIB and present the graphical user interface.
+ 3. Change to the /TM Parameters/ tab
+ 4. On the upper right side click on the /New/ button and select /GRD/ (which means graphical display)
+ 4. Change the selector on the left side from /Displays/ to /Parameters/
+ 5. In the /Filter/ entry below the list enter: =S2KTP5=
+ 6. Select the first 2 parameters =S2KTP501= and =S2KTP502= which represent normal 32 bit and 64 bit floating point values
+ 7. Right click on them and select /Add Parameters to.../ -> /Display 1/
+ 8. This should display the legend for the two parameters in the bottom of the graph, which means they have been added to this graph
+ 9. In order to see something, we need some real telemetry injected into the system (currently only live data processing is available). For this, open a separate terminal, and open a netcat connection:
+
+#+BEGIN_EXAMPLE
+cat test-data/tm_dump_signal.raw | netcat -l -p 2502
+#+END_EXAMPLE
+
+ 10. The folder test-data contains some test files. In this case, we use the =tm_dump_signal.raw=, which is a noise signal and a sine-like signal on the two parameters we selected above. We pipe this into =netcat=, which listens on port 2502. This port is configured in the AURISi config file under the setting: =cfgNCTRS.cfgNctrsPortTM= and specifies the telemetry (TM) port of the NCTRS interface. The dump file is in the NCTRS format, so this is what is used.
+ 11. AURISi should immediately connect to the netcat instance and get fed with the data, so the signal should appear in the graph. Also the /TM Frames/ tab should display the received telemetry frames and the /TM Packets/ tab should display the received packets.
+
+That's it for basic telemetry!
+
+
 * Repository Overview
 
 The repository consists of several libraries in a big mono-repo.
