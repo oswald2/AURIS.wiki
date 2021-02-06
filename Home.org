@@ -39,6 +39,8 @@ cat test-data/tm_dump_signal.raw | netcat -l -p 2502
  10. The folder test-data contains some test files. In this case, we use the =tm_dump_signal.raw=, which is a noise signal and a sine-like signal on the two parameters we selected above. We pipe this into =netcat=, which listens on port 2502. This port is configured in the AURISi config file under the setting: =cfgNCTRS.cfgNctrsPortTM= and specifies the telemetry (TM) port of the NCTRS interface. The dump file is in the NCTRS format, so this is what is used.
  11. AURISi should immediately connect to the netcat instance and get fed with the data, so the signal should appear in the graph. Also the /TM Frames/ tab should display the received telemetry frames and the /TM Packets/ tab should display the received packets.
 
+[[https://github.com/oswald2/AURIS/blob/master/screenshots/GRD.png]]
+
 That's it for basic telemetry!
 
 
