@@ -59,3 +59,13 @@ The repository consists of several libraries in a big mono-repo.
  - =Chart-gi-cairo=: the =Chart= library is used for displaying the graphical displays. Because of the conversion of the GUI to GTK (=gi-gtk=) and =Chart-cairo= uses the =gtk2hs= versions, which is not maintained anymore, it was necessary to port the =Chart-cairo= library to =gi-cairo=, =gi-cairo-connector= and =gi-cairo-render=.
  - =hashtables-mo=: a fork of the =hastables= package. Additionally contains a freeze function for the hash table, as the hash table is only created once and then only used for lookups and therefore can be accessed from pure code.
  - =timer-wheel=: a fork of the timer-wheel package. This was necessary as the lates version of =timer-wheel= removed the create and destroy functions and only provides a =with= function which only takes an =IO= function as action to run. AURIS uses internally a mtl based approach (and the =RIO= monad in the concrete implementation), so the library could not be used. Therefore, a fork was done where the create/destroy functions are available again and can be used within a =unliftio= based bracket with the =RIO= monad.
+
+Here is a graph of the dependencies of the libraries:
+
+This is important to know, as this often determines where to put which modules. As haskell libraries cannot depend on each other, this has often design implications. E.g. the division of where modules for the database access are put have to be carefully decided between =esa-db=, which provides the database functionality, and =esa-space-protocols=, which actually uses it. Since =esa-space-protocols= defines some of the data types, which should be stored, but =esa-db= cannot depend on =esa-space-protocols=, there are only two solutions:
+ 1. Put all shared data types into =esa-base=
+ 2. As the database types are not directly usable in =esa-space-protocols= anyway, they have to be converted. So keep the database types in =esa-db= and the application types in =esa-space-protocols= and the conversion function is part of =esa-space-protocols=.
+
+For the system, option 2 was taken for now. There may be refactorings oncoming and data types put to =esa-base= if this will become a problem.
+
+As can be seen =esa-space-protocols= is quite the central part, which bundles the main functionality. =aurisi= then puts all libraries together into a single system, so it naturally has to depend on all libraries.
