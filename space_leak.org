@@ -2,7 +2,7 @@
 
 For some reason, this function leaks memory.
 
-What it does: it is the end of a =conduit= chain, which reads packets from a network connection, parses them and then passes it to this conduit. It assigns a number to the packet, formats some values out of the packet header into a CSV Text value and writes it to a log file. At first, the =text-builder= package was used to format the line and then write it to the log file via =hPutStr= from =Data.Text.IO=, but this leakes massive amounts of memory. I then changed it to the =fmt= library, which uses much less memory, but still leaks.
+What it does: it is the end of a =conduit= chain, which reads packets from a network connection, parses them via an =attoparsec conduit= and then passes it to this conduit. It assigns a number to the packet, formats some values out of the packet header into a CSV Text value and writes it to a log file. At first, the =text-builder= package was used to format the line and then write it to the log file via =hPutStr= from =Data.Text.IO=, but this leakes massive amounts of memory. I then changed it to the =fmt= library, which uses much less memory, but still leaks.
 
 The packet and the formatted message is only used once and then never again. Still the memory grows rapidly when multiple packets are injected.
 
