@@ -4,7 +4,11 @@ For some reason, this function leaks memory.
 
 What it does: it is the end of a =conduit= chain, which reads packets from a network connection, parses them and then passes it to this conduit. It assigns a number to the packet, formats it into a CSV Text value and writes it to a log file. At first, the =text-builder= package was used to format the line and then write it to the log file via =hPutStr= from =Data.Text.IO=, but this leakes massive amounts of memory. I then changed it to the =fmt= library, which uses much less memory, but still leaks.
 
+The packet and the formatted message is only used once and then never again. Still the memory grows rapidly when multiple packets are injected.
+
 Anybody has an idea why? See the memory profiles and the output of =eventlog2html= below.
+
+Compiled with ghc 9.2.4 with -O2 and stackage nightly, but the leak is also present with 9.0.2 and stack LTS-19.20
 
 
 #+BEGIN_SRC
@@ -52,3 +56,16 @@ logAtcDataC logFile = go (1  :: Word64)
 
         T.hPutStr logFile msg
 #+END_SRC
+
+Heap profile with cost centers:
+
+![heap_profile_funcs](https://user-images.githubusercontent.com/8641993/187035646-04d4369e-87c9-489c-94ba-407dc3299fbc.png)
+
+Heap profile with types: 
+
+![heap_profile_types](https://user-images.githubusercontent.com/8641993/187035651-a86f8d8b-7b92-4dfc-91b6-12e66b764c15.png)
+
+Eventlog2html output for the first two details, which leak (no idea what =->Pipe= and =	->>>(#,#)= mean)
+
+![evntlog2html_screenshot](https://user-images.githubusercontent.com/8641993/187035654-084a14cd-2e1a-4f38-a4be-def4f20b74fa.png)
+
