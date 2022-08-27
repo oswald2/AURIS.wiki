@@ -1,0 +1,54 @@
+
+
+For some reason, this function leaks memory.
+
+What it does: it is the end of a =conduit= chain, which reads packets from a network connection, parses them and then passes it to this conduit. It assigns a number to the packet, formats it into a CSV Text value and writes it to a log file. At first, the =text-builder= package was used to format the line and then write it to the log file via =hPutStr= from =Data.Text.IO=, but this leakes massive amounts of memory. I then changed it to the =fmt= library, which uses much less memory, but still leaks.
+
+Anybody has an idea why? See the memory profiles and the output of =eventlog2html= below.
+
+
+#+BEGIN_SRC
+logAtcDataC
+    :: (MonadIO m)
+    => Handle
+    -> ConduitT
+           (PositionRange, (ProtocolPacket PUSPacket, Bool))
+           Void
+           m
+           ()
+logAtcDataC logFile = go (1  :: Word64)
+  where
+    go !n = do
+        x <- await
+        case x of
+            Nothing -> return ()
+            Just val -> do
+                process n val
+                go (n + 1)
+
+    process n (_, (pkt, isISL)) = liftIO $ do
+        now <- getCurrentTime
+        let hdr   = pkt ^. protContent . pusHdr
+            !apid = getAPID $ hdr ^. pusHdrAPID
+            !ssc  = hdr ^. pusHdrSSC
+            len1 =
+                fromIntegral (hdr ^. pusHdrTcLength)
+                    + 1
+                    + fixedSizeOf @PUSHeader
+            !len = if isISL then len1 + 7 else len1
+            -- !msg =
+            --     TB.run
+            --         $  TB.fixedDouble 6 (toDouble now)
+            --         <> TB.char ','
+            --         <> TB.decimal len
+            --         <> TB.char ','
+            --         <> TB.decimal n
+            --         <> TB.char ','
+            --         <> TB.decimal apid
+            --         <> TB.char ','
+            --         <> TB.decimal ssc
+            --         <> TB.char '\n'
+            !msg :: Text = fmtLn $ fixedF 6 (toDouble now) |+ "," +|len|+ "," +|n|+ "," +|apid|+ "," +| getSSC ssc |+ ""
+
+        T.hPutStr logFile msg
+#+END_SRC
