@@ -61,8 +61,21 @@ Heap profile with cost centers:
 [[heap_profile_funcs.png]]
 
 Heap profile with types: 
+[[heap_profile_types.png]]
 
 
-Eventlog2html output for the first two details, which leak (no idea what =->Pipe= and =	->>>(#,#)= mean)
+Eventlog2html output for the first two details, which leak:
+[[evntlog2html_screenshot.png]]
 
+I have no idea what 
+#+BEGIN_SRC
+->Pipe
+#+END_SRC 
 
+and 
+
+#+BEGIN_SRC
+->>>(#,#)
+#+END_SRC
+
+mean. 
