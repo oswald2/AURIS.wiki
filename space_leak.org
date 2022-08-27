@@ -12,6 +12,36 @@ Compiled with ghc 9.2.4 with -O2 and stackage nightly, but the leak is also pres
 
 
 #+BEGIN_SRC
+module Utils
+where
+
+import           RIO
+import qualified RIO.Text                      as T
+
+import qualified Data.Text.IO                  as T
+
+import qualified Text.Builder                  as TB
+
+import           Conduit
+import           Data.Conduit.Attoparsec
+
+import           Text.Show.Pretty
+
+import           Data.PUS.EncTime
+import           Data.PUS.MissionSpecific.Definitions
+import           Data.PUS.PUSDfh
+import           Data.PUS.PUSPacket
+import           Data.PUS.ISL
+
+import           General.APID
+import           General.PUSTypes
+import           General.SizeOf
+import           General.Time
+
+import           Protocol.ProtocolInterfaces
+
+import           Fmt 
+
 logAtcDataC
     :: (MonadIO m)
     => Handle
@@ -78,4 +108,4 @@ and
 ->>>(#,#)
 #+END_SRC
 
-mean. 
+mean and why they leak.
